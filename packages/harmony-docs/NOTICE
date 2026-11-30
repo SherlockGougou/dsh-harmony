@@ -1,0 +1,20 @@
+# Third-party notices
+
+The MIT license in the repository root applies to the DSH Harmony source code.
+It does not grant rights to Huawei documentation content.
+
+`deveco/<version>/SKILL.md`, `deveco/<version>/templates/` and
+`deveco/<version>/src/resources/arkts-check.cjs` are synced from
+`@deveco/deveco-cli-common` (MIT, Copyright (c) 2026 Huawei Device Co., Ltd.).
+Some application template files carry their own Apache-2.0 headers.
+Full license texts are in `THIRD_PARTY_LICENSES/`.
+
+`deveco/<version>/docs.zip` and `deveco/<version>/index.zip` are distributed
+by `@deveco/deveco-cli-knowledgebase@1.3.12`, which declares MIT in its package
+metadata. `@deveco/deveco-cli-common@1.3.12` also lists knowledgebase@1.3.12
+under MIT in `THIRD-PARTY-LICENSES`. This project includes the files unmodified
+and preserves those notices.
+
+Huawei's website and developer-service terms may also describe use of the same
+documentation. If you plan a separate commercial redistribution outside this
+package, confirm the applicable terms with Huawei.

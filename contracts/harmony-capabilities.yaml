@@ -1,0 +1,144 @@
+version: 1
+devecocli: ">=1.3.12 <2.0.0"
+notes:
+  - "This file is the stable contract between the DSH plugin and the HarmonyOS adapter."
+  - "Tool names stay stable while the direct HDC/hvigor and optional devecocli adapters evolve."
+  - "HDC is preferred for devices, screenshots, UI and logs; offline docs are preferred for search/read/catalog."
+  - "devecocli is optional except for auth login, signature generation, emulator control, verify and apply/hotreload flows."
+  - "auth status, emulator list/start/stop and signature generate have constrained wrappers; login and verify remain manual or future work."
+  - "Private DevEco Code Harness content is not part of this contract."
+
+tools:
+  harmony_doctor:
+    command: []
+    timeoutMs: 30000
+  harmony_project:
+    command: []
+    timeoutMs: 10000
+  harmony_create:
+    command: []
+    direct: "bundled application template"
+    timeoutMs: 60000
+  harmony_config:
+    command: []
+    timeoutMs: 10000
+  harmony_auth_status:
+    command: []
+    direct: "devecocli auth status"
+    timeoutMs: 30000
+  harmony_signature_generate:
+    command: []
+    direct: "devecocli signature generate"
+    confirm: true
+    timeoutMs: 600000
+  harmony_build:
+    command: []
+    direct: "hvigor + ohpm"
+    fallback: "devecocli build"
+    timeoutMs: 1800000
+  harmony_run:
+    command: []
+    direct: "hvigor + hdc install/start"
+    fallback: "devecocli run (required for apply/hotreload)"
+    timeoutMs: 1200000
+  harmony_device_list:
+    command: []
+    preferred: "hdc list targets -v"
+    fallback: "devecocli device list --format json"
+    timeoutMs: 60000
+  harmony_device_info:
+    command: []
+    direct: "hdc shell param get"
+    timeoutMs: 60000
+  harmony_emulator:
+    command: []
+    direct: "devecocli emulator list/start/stop"
+    timeoutMs: 600000
+  harmony_app_list:
+    command: []
+    direct: "hdc shell bm dump -a -l"
+    timeoutMs: 90000
+  harmony_app_info:
+    command: []
+    direct: "hdc shell bm dump -n <bundleName>"
+    timeoutMs: 60000
+  harmony_app_control:
+    command: []
+    direct: "hdc shell aa/bm"
+    destructiveConfirm: ["uninstall", "clearcache", "cleardata"]
+    timeoutMs: 180000
+  harmony_screenshot:
+    command: []
+    preferred: "hdc shell snapshot_display + hdc file recv"
+    fallback: "devecocli ui screenshot"
+    timeoutMs: 120000
+  harmony_log:
+    command: []
+    preferred: "hdc shell hilog -x"
+    fallback: "devecocli log"
+    timeoutMs: 90000
+  harmony_docs_search:
+    command: []
+    offline: ["docs/search.db", "docs/docs.zip"]
+    fallback: "devecocli docs search --format json"
+    timeoutMs: 60000
+  harmony_docs_read:
+    command: []
+    offline: ["docs/docs.zip"]
+    fallback: "devecocli docs read"
+    timeoutMs: 30000
+  harmony_docs_catalog:
+    command: []
+    offline: ["docs/manifest.json"]
+    fallback: "devecocli docs catalog"
+    timeoutMs: 10000
+  harmony_check_arkts:
+    command: []
+    direct: "arkts-check.cjs"
+    fallback: "devecocli check arkts"
+    timeoutMs: 600000
+  harmony_ui_layout:
+    command: []
+    preferred: "hdc shell uitest dumpLayout"
+    fallback: "devecocli ui layout --format json"
+    timeoutMs: 60000
+  harmony_ui_find:
+    command: []
+    preferred: "hdc shell uitest dumpLayout + selector"
+    fallback: "devecocli ui find --format json"
+    timeoutMs: 90000
+  harmony_ui_wait:
+    command: []
+    preferred: "hdc shell uitest dumpLayout polling"
+    fallback: "devecocli ui wait"
+    timeoutMs: 120000
+  harmony_ui_gesture:
+    command: []
+    preferred: "hdc shell uitest uiInput doubleClick/longClick/swipe/drag/fling/dircFling"
+    fallback: "devecocli ui doubleclick/longclick/swipe/drag/fling/dircfling"
+    timeoutMs: 120000
+  harmony_ui_key:
+    command: []
+    preferred: "hdc shell uitest uiInput keyEvent"
+    fallback: "devecocli ui press_key"
+    timeoutMs: 60000
+  harmony_ui_click:
+    command: []
+    preferred: "hdc shell uitest uiInput click with selector/id resolution"
+    fallback: "devecocli ui click"
+    timeoutMs: 60000
+  harmony_ui_text:
+    command: []
+    preferred: "hdc shell uitest uiInput text/inputText with selector/id resolution"
+    fallback: "devecocli ui text"
+    timeoutMs: 60000
+  harmony_check_lint:
+    command: []
+    direct: "DevEco CodeLinter"
+    fallback: "devecocli check lint"
+    timeoutMs: 600000
+  harmony_check_compat:
+    command: []
+    direct: "DevEco apiscan api-change-scan.js"
+    fallback: "devecocli check compat"
+    timeoutMs: 600000

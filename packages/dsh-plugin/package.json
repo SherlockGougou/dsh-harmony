@@ -1,0 +1,108 @@
+{
+  "name": "@dsh-harmony/dsh-plugin",
+  "version": "0.1.0",
+  "description": "HarmonyOS device, build, ArkTS and offline documentation tools for DeepSeek Harness.",
+  "license": "MIT",
+  "author": "DSH Harmony contributors",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/SherlockGougou/dsh-harmony.git",
+    "directory": "packages/dsh-plugin"
+  },
+  "homepage": "https://github.com/SherlockGougou/dsh-harmony/tree/main/packages/dsh-plugin#readme",
+  "bugs": {
+    "url": "https://github.com/SherlockGougou/dsh-harmony/issues"
+  },
+  "keywords": [
+    "deepseek-harness",
+    "dsh",
+    "dsh-plugin",
+    "harmonyos",
+    "arkts",
+    "deveco",
+    "hdc",
+    "offline-docs"
+  ],
+  "type": "module",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    },
+    "./client": {
+      "types": "./dist/client/index.d.ts",
+      "default": "./dist/client.js"
+    },
+    "./cordis.patch.yml": "./cordis.patch.yml",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "dist",
+    "cordis.patch.yml",
+    "skills",
+    "README.md"
+  ],
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    },
+    "client": {
+      "platform": "web",
+      "inject": [
+        "@deepseek-ai/dsh-client-ui-conversation",
+        "@deepseek-ai/dsh-client-ui-session",
+        "@deepseek-ai/dsh-client-ui-renderer",
+        "@deepseek-ai/dsh-client-ui-slots",
+        "@deepseek-ai/dsh-client-ui-sidebar-right"
+      ]
+    }
+  },
+  "engines": {
+    "node": ">=24.22.3",
+    "dsh": ">=0.2.2-rc.5 <0.3.0"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "scripts": {
+    "build": "tsc -b && pnpm run bundle && pnpm run bundle:client",
+    "bundle": "esbuild src/index.ts --bundle --platform=node --format=esm --target=node24 --external:'@deepseek-ai/*' --external:adm-zip --alias:@dsh-harmony/core=../core/src/index.ts --outfile=dist/index.js --sourcemap",
+    "bundle:client": "node scripts/build-client.mjs"
+  },
+  "dependencies": {
+    "@dsh-harmony/harmony-docs": "workspace:*",
+    "adm-zip": "^0.6.1"
+  },
+  "peerDependencies": {
+    "@deepseek-ai/cordis": "~4.1.0",
+    "@deepseek-ai/dsh-agent": "0.2.2-rc.5",
+    "@deepseek-ai/dsh-llm": "0.2.2-rc.5",
+    "@deepseek-ai/dsh-scope": "0.2.2-rc.5",
+    "@deepseek-ai/dsh-session": "0.2.2-rc.5",
+    "@deepseek-ai/dsh-skill": "0.2.2-rc.5",
+    "@deepseek-ai/dsh-system-prompt": "0.2.2-rc.5",
+    "@deepseek-ai/dsh-tools": "0.2.2-rc.5",
+    "@deepseek-ai/dsh-user-approval": "0.2.2-rc.5",
+    "react": "^18.2.0"
+  },
+  "devDependencies": {
+    "@deepseek-ai/cordis": "~4.1.0",
+    "@deepseek-ai/dsh-agent": "0.2.2-rc.5",
+    "@deepseek-ai/dsh-llm": "0.2.2-rc.5",
+    "@deepseek-ai/dsh-scope": "0.2.2-rc.5",
+    "@deepseek-ai/dsh-session": "0.2.2-rc.5",
+    "@deepseek-ai/dsh-skill": "0.2.2-rc.5",
+    "@deepseek-ai/dsh-system-prompt": "0.2.2-rc.5",
+    "@deepseek-ai/dsh-tools": "0.2.2-rc.5",
+    "@deepseek-ai/dsh-user-approval": "0.2.2-rc.5",
+    "@deepseek-ai/dsh-util-values": "0.2.2-rc.5",
+    "@dsh-harmony/core": "workspace:*",
+    "@types/node": "^24.10.0",
+    "@types/react": "^18.3.1",
+    "esbuild": "^0.28.2",
+    "react": "^18.3.1",
+    "typescript": "^5.9.3"
+  }
+}

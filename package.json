@@ -1,0 +1,50 @@
+{
+  "name": "@dsh-harmony/workspace",
+  "version": "0.1.0",
+  "private": true,
+  "description": "HarmonyOS development tools, device workflows and offline documentation for DeepSeek Harness.",
+  "license": "MIT",
+  "author": "DSH Harmony contributors",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/SherlockGougou/dsh-harmony.git"
+  },
+  "homepage": "https://github.com/SherlockGougou/dsh-harmony#readme",
+  "bugs": {
+    "url": "https://github.com/SherlockGougou/dsh-harmony/issues"
+  },
+  "keywords": [
+    "deepseek-harness",
+    "dsh",
+    "dsh-plugin",
+    "harmonyos",
+    "arkts",
+    "deveco",
+    "hdc"
+  ],
+  "type": "module",
+  "packageManager": "pnpm@12.21.0",
+  "engines": {
+    "node": ">=24.22.3"
+  },
+  "scripts": {
+    "build": "tsc -b && pnpm --filter @dsh-harmony/dsh-plugin run bundle && pnpm --filter @dsh-harmony/dsh-plugin run bundle:client",
+    "typecheck": "tsc -b --pretty false",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "cli": "node packages/cli/dist/index.js",
+    "package:plugin": "node scripts/package-plugin-release.mjs",
+    "check:legal": "node scripts/check-legal-boundary.mjs",
+    "sync:deveco": "node scripts/sync-deveco-upstream.mjs",
+    "sync:deveco-assets": "node scripts/sync-deveco-assets.mjs",
+    "check:deveco-assets": "node scripts/sync-deveco-assets.mjs --check",
+    "check": "pnpm run check:legal && pnpm run typecheck && pnpm test"
+  },
+  "devDependencies": {
+    "@types/node": "^24.10.0",
+    "adm-zip": "^0.6.1",
+    "esbuild": "^0.28.2",
+    "typescript": "^5.9.3",
+    "vitest": "^3.2.4"
+  }
+}

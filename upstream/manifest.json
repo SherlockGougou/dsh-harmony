@@ -1,0 +1,21 @@
+{
+  "schema": 1,
+  "checkedAt": "2026-11-30",
+  "packages": {
+    "@deveco/deveco-code": "0.2.6",
+    "@deveco/deveco-cli": "1.3.12",
+    "@deepseek-ai/dsh": "0.2.2-rc.5",
+    "@deepseek-ai/dsh-tools": "0.2.2-rc.5"
+  },
+  "assets": {
+    "package": "@dsh-harmony/harmony-docs",
+    "version": "0.1.0",
+    "devecoCliVersion": "1.3.12"
+  },
+  "notes": [
+    "HDC, hvigor/ohpm and offline docs are the primary paths; devecocli is optional.",
+    "DevEco Code is a reference and public asset source, not a runtime dependency.",
+    "docs.zip and index.zip come from the MIT-licensed knowledgebase package; keep upstream notices.",
+    "Private @deveco-test/deveco-harness content must not be copied without permission."
+  ]
+}

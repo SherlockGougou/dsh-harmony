@@ -1,0 +1,43 @@
+{
+  "name": "@dsh-harmony/harmony-docs",
+  "version": "0.1.0",
+  "description": "HarmonyOS documentation metadata, templates and local-sync helpers for DSH Harmony",
+  "license": "MIT",
+  "author": "DSH Harmony contributors",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/SherlockGougou/dsh-harmony.git",
+    "directory": "packages/harmony-docs"
+  },
+  "homepage": "https://github.com/SherlockGougou/dsh-harmony/tree/main/packages/harmony-docs#readme",
+  "bugs": {
+    "url": "https://github.com/SherlockGougou/dsh-harmony/issues"
+  },
+  "type": "module",
+  "main": "./index.js",
+  "types": "./index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./index.d.ts",
+      "default": "./index.js"
+    },
+    "./package.json": "./package.json",
+    "./manifest.json": "./deveco/1.3.12/manifest.json"
+  },
+  "files": [
+    "index.js",
+    "index.d.ts",
+    "deveco/*/manifest.json",
+    "deveco/*/SKILL.md",
+    "deveco/*/docs.zip",
+    "deveco/*/index.zip",
+    "deveco/*/src/**",
+    "deveco/*/templates/**",
+    "NOTICE",
+    "THIRD_PARTY_LICENSES"
+  ],
+  "dshHarmonyDocs": {
+    "assets": "deveco/1.3.12",
+    "devecoCli": "1.3.12"
+  }
+}

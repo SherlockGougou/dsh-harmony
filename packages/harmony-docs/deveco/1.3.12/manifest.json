@@ -1,0 +1,212 @@
+{
+  "schema": 1,
+  "devecoCliVersion": "1.3.12",
+  "docsVersion": "1.3.12",
+  "syncedAt": "2026-11-30T03:25:54.786Z",
+  "docsZip": "docs.zip",
+  "indexZip": "index.zip",
+  "docsZipSha256": "5597a86cdacbb9448f980562a6eff021f05aa2628f748bf2036657bd2d40d6d5",
+  "indexZipSha256": "89df071405a680d95c1c226fc52485ed49914f7eab3c3a789d46d1e55238895e",
+  "searchDbSha256": "59e6c1e0feac7c7b4d460852073aa6b587396a11f71f1b9b975992e1f8de03b5",
+  "documents": 13836,
+  "segments": 22801,
+  "catalogs": [
+    {
+      "id": 0,
+      "name": "harmonyos-guides",
+      "title": "开发指南"
+    },
+    {
+      "id": 1,
+      "name": "harmonyos-references",
+      "title": "API参考"
+    },
+    {
+      "id": 2,
+      "name": "best-practices",
+      "title": "最佳实践"
+    },
+    {
+      "id": 3,
+      "name": "harmonyos-faqs",
+      "title": "FAQ"
+    },
+    {
+      "id": 4,
+      "name": "harmonyos-releases",
+      "title": "版本说明"
+    },
+    {
+      "id": 5,
+      "name": "harmonyos-roadmap",
+      "title": "变更预告"
+    }
+  ],
+  "toolHelp": {
+    "root": "Usage: devecocli [options] [command]\n\nHarmonyOS application development command line tool\n\nPrivacy:\nhttps://legal.cloud.huawei.com/terms/scope/huawei/deveco-cli/privacy-statement.htm?code=CN&language=zh-CN&branchid=0&contenttag=default\n\nOptions:\n  -V, -v, --version           output the version number\n  -h, --help                  display help for command\n\nCommands:\n  build [options]             Build HarmonyOS project\n  run [options]               Build and run the project on a connected device\n  update                      Update deveco-cli to latest\n  device                      Manage connected devices\n  emulator                    Manage emulator instances\n  auth                        Authentication commands (login, logout, status,\n                              team)\n  skills                      Manage HarmonyOS skills\n  plugin                      Manage whitelisted AI agent plugins\n  log [options]               Obtain device application logs\n  create [options]            Scaffold a new HarmonyOS application project\n  init [options]              Install bundled skills or configure the deveco-mcp\n                              server into AI agents\n  serve                       Host bundled auxiliary protocol servers\n  docs                        HarmonyOS documentation commands (search, read,\n                              catalog, update)\n  ui                          Inspect and interact with UI on a connected device\n  check                       Run DevEco project checks\n  signature                   Generate application signature.\n  design2arkts|d2a [options]  Resolve designs, manage Skills and export/import\n                              ArkUI pages\n  verify [options]            Run UI verification on a connected device\n  testing                     Run DevEco Testing CLI commands; every argument\n                              after `testing` is passed through as-is. Requires\n                              DevEco Testing to be installed.\n  help [command]              display help for command",
+    "build": "Usage: devecocli build [options] [command]\n\nBuild HarmonyOS project\n\nOptions:\n  --product <product>      Product name defined in build-profile.json5 (default:\n                           default)\n  --modules <modules...>   Modules to build (format: module or module@target)\n  --build-mode <mode>      Build mode (buildModeSet in build-profile.json5; e.g.\n                           debug, release; default: debug)\n  --signing-config <name>  Signing config name defined in build-profile.json5\n                           (overrides product default)\n  --debug-line             Pass -p debugLine=true to hvigor (default: disabled)\n  -h, --help               display help for command\n\nCommands:\n  clean [options]          Clean HarmonyOS project build outputs",
+    "run": "Usage: devecocli run [options]\n\nBuild and run the project on a connected device\n\nOptions:\n  --module <modules...>         Module(s) to run (format: module or\n                                module@target)\n  --device <device>             Target device name or serial\n  --product <product>           Product name (default: default)\n  --build-mode <mode>           Build mode (options: debug, release; default:\n                                debug)\n  --ability <ability>           Ability name to launch\n  --uninstall                   Uninstall existing app before installation\n  --skip-build                  Skip build step and deploy existing artifacts\n  --apply <fileName>            Quick-apply changed files via quickfix\n                                (incremental hqf) and restart. <fileName> under\n                                project .hvigor/\n  --hotreload [action]          Start hot-reload mode (build+deploy with daemon,\n                                then exit). Use \"stop\" to shut down the hvigor\n                                daemon.\n  --hotreload-apply <fileName>  Hot-reload changed files (.hvigor/<fileName>\n                                list) via daemon hot compile + signed hqf +\n                                quickfix, without restarting the app.\n  --debug-line                  Pass -p debugLine=true to hvigor for build,\n                                --apply, and hot-reload compiles (default:\n                                disabled)\n  -h, --help                    display help for command",
+    "device": "Usage: devecocli device [options] [command]\n\nManage connected devices\n\nOptions:\n  -h, --help                             display help for command\n\nCommands:\n  list [options]                         List all connected devices\n  view [options]                         Show detailed device information\n  app                                    Manage apps on a connected device\n  file                                   Transfer files between the host and a connected device\n  clipboard                              Read, write, or clear the device clipboard\n  screen                                 Query and manage screen properties\n  font                                   Manage device fonts\n  viewmode [options] [mode]              Get or set the device view mode\n  location                               Manage device location mock\n  network-sim                            Manage network simulation via netcopilot\n  playback                               Control the media playback center\n  wake [options]                         Wake up the device screen\n  sleep [options]                        Turn off the device screen\n  status [options]                       Query screen power state\n  unlock [options]                       Unlock the screen\n  open-control-center [options]          Open the control center\n  open-notification-center [options]     Open the notification center\n  time [options] [datetime]              Get or set the device time\n  timezone [options] [timezone]          Get or set the device timezone\n  sqlite3 [options] <db-path> [args...]  Run sqlite3 on a connected device\n  help [command]                         display help for command",
+    "log": "Usage: devecocli log [options]\n\nObtain device application logs\n\nOptions:\n  --device <device>            Target device (name or serial)\n  --crash                      Only obtain crash logs\n  --stack                      Analyze a local sample stack file (requires\n                               --path)\n  --path <path>                Local fault log file or directory to analyze\n                               (requires --crash or --stack)\n  --format <format>            Output format: default, json, report (plus hilog\n                               with --crash)\n  --limit <num>                Max hotspots shown by --stack\n  --level <level>              Log level filter: D, I, W, E, F\n  --bundle-name <bundle-name>  Filter by application bundle name\n  --keyword <keyword>          Keyword filter\n  --tail <num>                 Show only the latest N log lines\n  --from <start>               Start offset from now, e.g. 30s, 5m, 2.5m, or 120\n  --to <end>                   End offset from now, e.g. 30s, 5m, 2.5m, or 120\n  --follow                     Follow the log stream in real-time.\n  -h, --help                   display help for command",
+    "docs": "Usage: devecocli docs [options] [command]\n\nHarmonyOS documentation commands (search, read, catalog, update)\n\nOptions:\n  -h, --help                      display help for command\n\nCommands:\n  search [options] <keywords...>  Search documentation by keywords\n  read <documentId>               Read full content of a document by document ID\n  catalog [options]               List all available catalogs\n  update [options]                Update documentation to the latest compatible\n                                  version\n  help [command]                  display help for command",
+    "docs update": "Usage: devecocli docs update [options]\n\nUpdate documentation to the latest compatible version\n\nOptions:\n  --force     Force re-download even if up to date\n  --check     Check for updates without installing\n  -h, --help  display help for command",
+    "check": "Usage: devecocli check [options] [command]\n\nRun DevEco project checks\n\nOptions:\n  -h, --help                   display help for command\n\nCommands:\n  compat [options] [files...]  Check source code compatibility against a target\n                               SDK version. By default, performs a project-level\n                               scan; pass positional `files...` for file-level\n                               scanning; pass `--modules` for module-level\n                               scanning.\n  lint [options] [path]        Run DevEco Code Linter checks for TS/ArkTS code\n  arkts [options] [files...]   Run ArkTS static checks on .ets source files\n  help [command]               display help for command",
+    "ui": "Usage: devecocli ui [options] [command]\n\nInspect and interact with UI on a connected device\n\nOptions:\n  -h, --help                                display help for command\n\nCommands:\n  layout [options]                          Inspect on-screen node(s) for UI testing\n  find [options] [selector]                 Find on-screen element(s) by a selector (e.g. \"text=Login,type=Button\")\n  wait [options] [args...]                  Wait: sleep [timeoutMs], or wait for element <selector> [timeoutMs] [--disappear]\n  window                                    Manage device windows\n  screenshot [options]                      Capture a screenshot of the device screen\n  screenrecord [options]                    Record the screen of a physical device to an MP4 file\n  click [options] [x] [y]                   Tap at the specified coordinates or element\n  doubleclick [options] [x] [y]             Double-tap at the specified coordinates or element\n  longclick [options] [x] [y]               Long-press at the specified coordinates or element\n  swipe [options] [x1] [y1] [x2] [y2]       Swipe from one point to another (coordinates or --start/--end selectors)\n  fling [options] <x1> <y1> <x2> <y2>       Fling from one point to another\n  drag [options] [x1] [y1] [x2] [y2]        Drag from one point to another (coordinates or --start/--end selectors)\n  dircfling [options] <direction>           Fling in a specified direction\n  text [options] <text> [x] [y]             Input text at a target location or the currently focused field\n  cleartext [options]                       Clear text via Ctrl+A + Del (optionally click target element first)\n  scrolltostart [options]                   Scroll a scrollable container to the start (top)\n  scrolltoend [options]                     Scroll a scrollable container to the end (bottom)\n  scrollsearch [options] <selector>         Scroll within a container and search for a target element\n  pinch [options] <scale> [x] [y]           Pinch (zoom) at an element or coordinates\n  press_key [options] <key1> [key2] [key3]  Press hardware/system key(s), up to 3 for combos\n  rotate [options] <angle> [x] [y]          Rotate (two-finger rotation) at an element or coordinates\n  help [command]                            display help for command",
+    "device list": "Usage: devecocli device list [options]\n\nList all connected devices\n\nOptions:\n  --format <format>  Output format (choices: \"table\", \"json\", default: \"table\")\n  -h, --help         display help for command",
+    "docs search": "Usage: devecocli docs search [options] <keywords...>\n\nSearch documentation by keywords\n\nOptions:\n  --catalog <name>  Catalog name (all for all catalogs) (default: \"all\")\n  --format <fmt>    Output format (default, json) (default: \"default\")\n  --limit <n>       Max number of results (default: 10)\n  -h, --help        display help for command",
+    "docs read": "Usage: devecocli docs read [options] <documentId>\n\nRead full content of a document by document ID\n\nOptions:\n  -h, --help  display help for command",
+    "docs catalog": "Usage: devecocli docs catalog [options]\n\nList all available catalogs\n\nOptions:\n  --format <fmt>  Output format (default, json) (default: \"default\")\n  -h, --help      display help for command",
+    "check arkts": "Usage: devecocli check arkts [options] [files...]\n\nRun ArkTS static checks on .ets source files\n\nOptions:\n  --fix             Auto-fix high-confidence errors before reporting\n  --project <path>  Project root directory (default: auto-detected from cwd)\n  -h, --help        display help for command",
+    "ui screenshot": "Usage: devecocli ui screenshot [options]\n\nCapture a screenshot of the device screen\n\nOptions:\n  --device <name|serial>  Target device name or serial; required when multiple\n                          devices are connected\n  --display <displayId>   Target display id; omit for default screen\n  --path <path>           Required directory or PNG file path; destination must\n                          be writable\n  -h, --help              display help for command",
+    "ui layout": "Usage: devecocli ui layout [options]\n\nInspect on-screen node(s) for UI testing\n\nOptions:\n  --device <name|serial>  Target device (name or serial)\n  --id <id>               Layout node id\n  --window <windowId>     Target window id\n  --all-windows           Include all windows (mutually exclusive with --window)\n  --depth <n>             Tree depth limit (0=unlimited, 1=root only,\n                          2=root+children) (default: 0)\n  --format <format>       Output format (choices: \"default\", \"json\", default:\n                          \"default\")\n  --mode <mode>           Output mode: full | simplified (choices: \"full\",\n                          \"simplified\", default: \"simplified\")\n  -h, --help              display help for command",
+    "ui click": "Usage: devecocli ui click [options] [x] [y]\n\nTap at the specified coordinates or element\n\nArguments:\n  x                       X coordinate\n  y                       Y coordinate\n\nOptions:\n  --device <name|serial>  Target device (name or serial)\n  --id <id>               Node id (auto-resolves to center coordinates)\n  --selector <expr>       Selector DSL to locate element\n  --window <windowId>     Target window id (used with --id or --selector)\n  -h, --help              display help for command",
+    "ui text": "Usage: devecocli ui text [options] <text> [x] [y]\n\nInput text at a target location or the currently focused field\n\nArguments:\n  text                    Text to input\n  x                       Optional X coordinate\n  y                       Optional Y coordinate\n\nOptions:\n  --device <name|serial>  Target device (name or serial)\n  --id <id>               Node id to target before input (auto-resolves to\n                          center)\n  --selector <expr>       Selector DSL to locate input element\n  --window <windowId>     Target window id (used with --id or --selector)\n  -h, --help              display help for command"
+  },
+  "files": [
+    {
+      "path": "docs.zip",
+      "bytes": 54562672,
+      "sha256": "5597a86cdacbb9448f980562a6eff021f05aa2628f748bf2036657bd2d40d6d5"
+    },
+    {
+      "path": "index.zip",
+      "bytes": 11891713,
+      "sha256": "89df071405a680d95c1c226fc52485ed49914f7eab3c3a789d46d1e55238895e"
+    },
+    {
+      "path": "SKILL.md",
+      "bytes": 58154,
+      "sha256": "3a19b2d577f48de875539354f08b276690b12dfdb125b75869230efb7c0caa65"
+    },
+    {
+      "path": "src/resources/arkts-check.cjs",
+      "bytes": 177321,
+      "sha256": "ecfc5ef3a82236fda01bbc6aa6f537706f1dfe372eaac9774ac1f2744576b4bf"
+    },
+    {
+      "path": "templates/application/AppScope/app.json5",
+      "bytes": 215,
+      "sha256": "7a4c57ff98d2f9e6b4acb25ad975ac2a6570e458fc8126ec3d424c18840ee2c3"
+    },
+    {
+      "path": "templates/application/AppScope/resources/base/element/string.json",
+      "bytes": 91,
+      "sha256": "73c2a4f23d6cc0c87bd84c3dff385bfb7217f21c9c4efeb2cc333ca0c801cf15"
+    },
+    {
+      "path": "templates/application/AppScope/resources/base/media/layered_image.json",
+      "bytes": 109,
+      "sha256": "3d18dcd7ed9e7d3d2c54c20cb80a44eb4877c661131c68a46e20b6e19d0bb476"
+    },
+    {
+      "path": "templates/application/build-profile.json5",
+      "bytes": 757,
+      "sha256": "ca2cc91a138969a6005438d2ba484a70eb9bb1ac7234dcc1b1f191cddbe8bcc6"
+    },
+    {
+      "path": "templates/application/code-linter.json5",
+      "bytes": 854,
+      "sha256": "f557c3bcdb40c64c986bffed9628310cc7a79fb7d2642c1c8b8d265fd92e25ad"
+    },
+    {
+      "path": "templates/application/entry/build-profile.json5",
+      "bytes": 508,
+      "sha256": "7727b3a9bf7e522930cb1ec259c0bd26c948d09d37d0d724aab23f5f499a4004"
+    },
+    {
+      "path": "templates/application/entry/gitignore.txt",
+      "bytes": 55,
+      "sha256": "c4868dbab8112ec2283b23448ad795702a967bb55229333ab317cbeb8c3ad690"
+    },
+    {
+      "path": "templates/application/entry/hvigorfile.ts",
+      "bytes": 305,
+      "sha256": "1ef08cf4d5a2995964b0213834dd91de3afb8845aae53178016e1c56df0844b6"
+    },
+    {
+      "path": "templates/application/entry/obfuscation-rules.txt",
+      "bytes": 891,
+      "sha256": "42c563d696cdf0a0367c39f564e752d82ec15e394549f826848228680674a4ef"
+    },
+    {
+      "path": "templates/application/entry/oh-package.json5",
+      "bytes": 173,
+      "sha256": "c3ab4a8122311d19a890ceb7d6717fd06e1e2f6ab496aa1fc61e98a95a50a7cc"
+    },
+    {
+      "path": "templates/application/entry/src/main/ets/entryability/EntryAbility.ets",
+      "bytes": 2332,
+      "sha256": "555bb41df07c1d76efb9656111d8d44695b017a180603b4204a2b5eec6c9d473"
+    },
+    {
+      "path": "templates/application/entry/src/main/ets/entrybackupability/EntryBackupAbility.ets",
+      "bytes": 1116,
+      "sha256": "d3636f4c9e2af79ab59105a1846427d6967dcd31ca93ec4b0a3190b85e63ce7a"
+    },
+    {
+      "path": "templates/application/entry/src/main/ets/pages/Index.ets",
+      "bytes": 1174,
+      "sha256": "b3cce7ae9ce3cf543fa02f0749b539592a414e59ccb6acc09d7e993e0226c5e6"
+    },
+    {
+      "path": "templates/application/entry/src/main/module.json5",
+      "bytes": 1264,
+      "sha256": "95045053098ced28f3f807767014815b5a26b0203f16de619b0c66eca93c42dc"
+    },
+    {
+      "path": "templates/application/entry/src/main/resources/base/element/color.json",
+      "bytes": 98,
+      "sha256": "4e028f6e8a847f8a98cfee6d37309def0e7e2e7290041d89e22ba3ac38a802b8"
+    },
+    {
+      "path": "templates/application/entry/src/main/resources/base/element/float.json",
+      "bytes": 92,
+      "sha256": "8db02f7a08f7b7b73d6eb95b09a6643463d10258b757901e70f255de0a2c83ef"
+    },
+    {
+      "path": "templates/application/entry/src/main/resources/base/element/string.json",
+      "bytes": 247,
+      "sha256": "81bbf40885bba06ac0693ce6de7a48cff51c0a01ff6c00cdb32ecda53709e3f3"
+    },
+    {
+      "path": "templates/application/entry/src/main/resources/base/media/layered_image.json",
+      "bytes": 109,
+      "sha256": "3d18dcd7ed9e7d3d2c54c20cb80a44eb4877c661131c68a46e20b6e19d0bb476"
+    },
+    {
+      "path": "templates/application/entry/src/main/resources/base/profile/backup_config.json",
+      "bytes": 34,
+      "sha256": "467a97321341fba6872a6c79a25d89b16eded554c94dae3d4a2faa0d99e59358"
+    },
+    {
+      "path": "templates/application/entry/src/main/resources/base/profile/main_pages.json",
+      "bytes": 37,
+      "sha256": "f21984fb1d5096f0db41314da0bb94c573e7ad018e5afae3044f8d5ff71b0bfc"
+    },
+    {
+      "path": "templates/application/entry/src/main/resources/dark/element/color.json",
+      "bytes": 98,
+      "sha256": "f26f3f1e47165ae79ebe6f295a3e12593f01e90079d03fc7ff61e47ce0b366a6"
+    },
+    {
+      "path": "templates/application/gitignore.txt",
+      "bytes": 141,
+      "sha256": "0ccfae8b4d2874af133ccee114b82ca23b945cf237a12c717a5a49bbb9eb7d2a"
+    },
+    {
+      "path": "templates/application/hvigor/hvigor-config.json5",
+      "bytes": 1458,
+      "sha256": "5ecc9b34b3c1c6194c32c6808a154f342c347ba3aaf9fa8fb95b4fa946d6db04"
+    },
+    {
+      "path": "templates/application/hvigorfile.ts",
+      "bytes": 305,
+      "sha256": "b8882fb4b6da475eeeeb64875e8f80a1bdfe4ea4b9d943396e91be45478a4758"
+    },
+    {
+      "path": "templates/application/oh-package.json5",
+      "bytes": 200,
+      "sha256": "a14b4f025d753c860b4c2599f4d6405dbfefeef6d3e73eb4829c4ba49695f10a"
+    }
+  ]
+}

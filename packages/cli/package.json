@@ -1,0 +1,43 @@
+{
+  "name": "@dsh-harmony/cli",
+  "version": "0.1.0",
+  "description": "CLI for DSH Harmony",
+  "license": "MIT",
+  "author": "DSH Harmony contributors",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/SherlockGougou/dsh-harmony.git",
+    "directory": "packages/cli"
+  },
+  "homepage": "https://github.com/SherlockGougou/dsh-harmony#readme",
+  "bugs": {
+    "url": "https://github.com/SherlockGougou/dsh-harmony/issues"
+  },
+  "type": "module",
+  "bin": {
+    "dsh-harmony": "./dist/index.js"
+  },
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    }
+  },
+  "files": [
+    "dist"
+  ],
+  "scripts": {
+    "build": "tsc -b"
+  },
+  "dependencies": {
+    "@dsh-harmony/core": "workspace:*",
+    "@dsh-harmony/harmony-docs": "workspace:*",
+    "commander": "^14.0.0"
+  },
+  "devDependencies": {
+    "@types/node": "^24.10.0",
+    "typescript": "^5.9.3"
+  }
+}
